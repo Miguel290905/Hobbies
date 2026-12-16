@@ -4,55 +4,247 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hobbies | Miguel Ángel González Ortega</title>
-  <meta name="description" content="Mis aficiones: hardware y café.">
+  <meta name="description" content="Mis aficiones: hardware, café, Linux y servidores, inteligencia artificial y animales.">
+  <meta name="theme-color" content="#0e1630">
+  <meta property="og:title" content="Hobbies | Miguel Ángel González Ortega">
+  <meta property="og:description" content="Mis aficiones: hardware, café, Linux y servidores, inteligencia artificial y animales.">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
   <header class="hero">
-    <h1>👋 ¡Hola! Soy Miguel Ángel</h1>
-    <p class="subtitle">Estudiante de DAM y, fuera de clase, un apasionado del hardware y el buen café.</p>
-    <img
-      class="hero-gif"
-      src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpyZ3pzNzE3MmRxbHpwN2QyZHhyMG05enljOTc1N2Vha20xcXhodSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3lurIRCIRl8Hyl56TQ/giphy.gif"
-      alt="Gato con traje de negocios"
-      width="260">
+    <div class="hero-text">
+      <p class="boot" aria-hidden="true"><span class="boot-prompt">miguel@hobbies:~$</span> <span class="boot-cmd" data-text="./presentarme.sh"></span><span class="caret"></span></p>
+      <h1 class="hero-title">¡Hola! Soy <span class="nowrap">Miguel Ángel</span></h1>
+      <p class="subtitle">Estudiante de DAM y, fuera de clase, un apasionado del hardware, el buen café, Linux, la inteligencia artificial y los animales.</p>
+      <p class="hero-hint">Todo lo de abajo se puede tocar: gira el PC, prepara un café, escribe en la terminal…</p>
+    </div>
+    <figure class="hero-cat">
+      <div class="window">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>gato_ejecutivo.gif</span></div>
+        <img
+          src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHpyZ3pzNzE3MmRxbHpwN2QyZHhyMG05enljOTc1N2Vha20xcXhodSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3lurIRCIRl8Hyl56TQ/giphy.gif"
+          alt="Gato con traje de negocios"
+          width="300" height="300">
+      </div>
+    </figure>
   </header>
 
-  <main>
-    <section class="intro">
-      <h2>Mis hobbies</h2>
-      <p>Aquí te cuento a qué dedico mi tiempo libre.</p>
-    </section>
+  <nav class="topnav" aria-label="Hobbies">
+    <a class="topnav-name" href="#">Miguel Ángel</a>
+    <ul>
+      <li><a href="#hardware"><span aria-hidden="true">🖥️</span> Hardware</a></li>
+      <li><a href="#cafe"><span aria-hidden="true">☕</span> Café</a></li>
+      <li><a href="#linux"><span aria-hidden="true">🐧</span> Linux</a></li>
+      <li><a href="#ia"><span aria-hidden="true">🧠</span> IA</a></li>
+      <li><a href="#animales"><span aria-hidden="true">🐾</span> Animales</a></li>
+    </ul>
+  </nav>
 
-    <section class="cards">
+  <main id="contenido">
 
-      <article class="card">
-        <!--
-        <img src="URL_DEL_GIF" alt="Hardware" width="220">
-        -->
-        <div class="icon">🖥️</div>
-        <h3>Hardware</h3>
+    <!-- HARDWARE -->
+    <section class="hobby" id="hardware" aria-labelledby="hardware-title">
+      <div class="stage stage-3d" data-scene="pc">
+        <img class="stage-poster" src="img/pc.webp" alt="" width="1200" height="900" loading="lazy">
+        <p class="stage-fallback">🖥️ Aquí aparece un PC en 3D que puedes girar y desmontar. Tu navegador no puede mostrarlo, pero el resto de la página funciona igual.</p>
+        <div class="stage-tip" role="status" aria-live="polite"></div>
+        <div class="stage-controls">
+          <button type="button" class="btn" data-action="explode" aria-pressed="false">Desmontar</button>
+          <button type="button" class="btn btn-ghost" data-action="rgb">Cambiar luces</button>
+        </div>
+        <p class="stage-help" aria-hidden="true">Arrastra para girar</p>
+      </div>
+      <div class="hobby-text">
+        <h2 id="hardware-title"><span aria-hidden="true">🖥️</span> Hardware</h2>
         <p>Me encanta el mundo de los PC. Ahora mismo estoy planeando mejorar mi equipo reutilizando casi todo lo que ya tengo.</p>
-      </article>
-
-      <article class="card">
-        <!--
-        <img src="URL_DEL_GIF" alt="Café" width="220">
-        -->
-        <div class="icon">☕</div>
-        <h3>Café</h3>
-        <p>Soy de los que se prepara el café en casa, con cafetera moka y molinillo. Mi día no arranca sin uno.</p>
-      </article>
-
+        <p class="try">Gira el PC, pulsa <strong>Desmontar</strong> y pasa el ratón (o toca) por cada pieza para ver qué hace.</p>
+        <details class="parts">
+          <summary>Qué hace cada pieza</summary>
+          <dl data-parts="pc">
+            <dt data-part="placa">Placa base</dt>
+            <dd>Donde se conecta todo. Decide qué piezas podrás poner después.</dd>
+            <dt data-part="cpu">Procesador y disipador</dt>
+            <dd>El procesador hace los cálculos; el disipador y su ventilador evitan que se caliente.</dd>
+            <dt data-part="ram">Memoria RAM</dt>
+            <dd>Guarda lo que estás usando en este momento. Ampliarla es de las mejoras más baratas.</dd>
+            <dt data-part="gpu">Tarjeta gráfica</dt>
+            <dd>Dibuja cada imagen que ves en pantalla. Suele ser la pieza más cara del equipo.</dd>
+            <dt data-part="ssd">SSD M.2</dt>
+            <dd>Almacenamiento muy rápido, pegado a la placa: el sistema arranca en segundos.</dd>
+            <dt data-part="psu">Fuente de alimentación</dt>
+            <dd>Reparte la energía a todo lo demás. Mejor que vaya con margen.</dd>
+            <dt data-part="fans">Ventiladores</dt>
+            <dd>Meten aire fresco por delante y lo sacan por detrás.</dd>
+            <dt data-part="cristal">Panel de cristal</dt>
+            <dd>Para poder ver todo lo de dentro (y las luces, claro).</dd>
+          </dl>
+        </details>
+      </div>
     </section>
 
-    <section class="contact">
-      <h2>Contacto</h2>
+    <!-- CAFÉ -->
+    <section class="hobby" id="cafe" aria-labelledby="cafe-title">
+      <div class="stage stage-3d stage-warm" data-scene="moka">
+        <img class="stage-poster" src="img/moka.webp" alt="" width="1200" height="900" loading="lazy">
+        <p class="stage-fallback">☕ Aquí aparece una cafetera moka en 3D que prepara café. Tu navegador no puede mostrarla, pero el resto de la página funciona igual.</p>
+        <div class="stage-tip" role="status" aria-live="polite"></div>
+        <div class="stage-controls">
+          <button type="button" class="btn btn-warm" data-action="brew">Preparar café</button>
+        </div>
+        <p class="stage-help" aria-hidden="true">Arrastra para girar</p>
+      </div>
+      <div class="hobby-text">
+        <h2 id="cafe-title"><span aria-hidden="true">☕</span> Café</h2>
+        <p>Soy de los que se prepara el café en casa, con cafetera moka y molinillo. Mi día no arranca sin uno.</p>
+        <p class="try">Pulsa <strong>Preparar café</strong> y mira cómo sube.</p>
+        <p class="counter">Cafés que has preparado aquí: <output class="coffee-count">0</output></p>
+        <details class="parts">
+          <summary>Cómo funciona una moka</summary>
+          <dl data-parts="moka">
+            <dt data-part="deposito">Depósito</dt>
+            <dd>Se llena de agua hasta la válvula. Al calentarse, la presión empuja el agua hacia arriba.</dd>
+            <dt data-part="filtro">Filtro</dt>
+            <dd>Va entre las dos partes, con el café molido sin apretar. El agua lo atraviesa al subir.</dd>
+            <dt data-part="colector">Colector</dt>
+            <dd>Aquí sale el café ya hecho. Cuando empieza a borbotear, se quita del fuego.</dd>
+            <dt data-part="asa">Asa</dt>
+            <dd>No se calienta, así que se puede servir sin quemarse.</dd>
+            <dt data-part="taza">Taza</dt>
+            <dd>La primera del día. Sin ella no arranco.</dd>
+            <dt data-part="fogon">Fogón</dt>
+            <dd>A fuego medio: si está muy fuerte, el café sale amargo.</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <!-- LINUX -->
+    <section class="hobby" id="linux" aria-labelledby="linux-title">
+      <div class="stage stage-term">
+        <div class="term" data-terminal>
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>miguel@hobbies: ~</span></div>
+          <div class="term-out" role="log" aria-live="polite" aria-label="Salida de la terminal" tabindex="0">
+            <p>Bienvenido. Escribe <kbd>ayuda</kbd> para ver lo que puedes hacer.</p>
+          </div>
+          <form class="term-form" autocomplete="off">
+            <label class="term-prompt" for="term-input">miguel@hobbies:~$</label>
+            <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send" aria-describedby="term-chips-label">
+          </form>
+        </div>
+        <div class="term-chips">
+          <span id="term-chips-label" class="term-chips-label">Prueba:</span>
+          <button type="button" class="chip" data-cmd="neofetch">neofetch</button>
+          <button type="button" class="chip" data-cmd="docker ps">docker ps</button>
+          <button type="button" class="chip" data-cmd="ls">ls</button>
+          <button type="button" class="chip" data-cmd="cd cafe">cd cafe</button>
+          <button type="button" class="chip" data-cmd="ayuda">ayuda</button>
+        </div>
+      </div>
+      <div class="hobby-text">
+        <h2 id="linux-title"><span aria-hidden="true">🐧</span> Linux y servidores</h2>
+        <p>Me gusta trastear con Linux: instalar distribuciones en máquinas virtuales, levantar servicios con Docker y entender cómo funciona un servidor por dentro. Romper algo y arreglarlo es la mejor forma de aprender.</p>
+        <p class="try">La terminal es de verdad (bueno, casi): escribe comandos o pulsa los de abajo. Con <kbd>↑</kbd> recuperas los anteriores y con <kbd>Tab</kbd> se autocompletan.</p>
+      </div>
+    </section>
+
+    <!-- IA -->
+    <section class="hobby" id="ia" aria-labelledby="ia-title">
+      <div class="stage stage-net" data-neural>
+        <canvas class="net-canvas" aria-hidden="true"></canvas>
+        <div class="net-result" role="status" aria-live="polite"></div>
+        <div class="stage-controls">
+          <button type="button" class="btn" data-action="think">¿Qué hobby toca ahora?</button>
+        </div>
+        <p class="stage-help" aria-hidden="true">Pasa el ratón por las neuronas</p>
+      </div>
+      <div class="hobby-text">
+        <h2 id="ia-title"><span aria-hidden="true">🧠</span> Inteligencia artificial</h2>
+        <p>Me interesa cómo funciona la inteligencia artificial por dentro y cómo usarla para programar mejor: para aprender, revisar código y probar ideas más rápido, sin dejar de entender lo que hago.</p>
+        <p class="try">Esta es una red neuronal de juguete. Mira la hora, tira un poco de azar y decide a qué hobby te toca ir ahora. Pregúntale.</p>
+      </div>
+    </section>
+
+    <!-- ANIMALES -->
+    <section class="hobby" id="animales" aria-labelledby="animales-title">
+      <div class="stage stage-cat" data-cat>
+        <button type="button" class="cat-button" aria-label="Acariciar al gato">
+          <svg class="cat" viewBox="0 0 320 300" aria-hidden="true">
+            <defs>
+              <radialGradient id="cat-fur" cx="50%" cy="40%" r="65%">
+                <stop offset="0" stop-color="#f6b465"/>
+                <stop offset="1" stop-color="#d9823a"/>
+              </radialGradient>
+            </defs>
+            <g class="cat-tail"><path d="M232 238 C 290 230, 300 170, 270 140 C 258 128, 246 136, 254 148 C 274 176, 262 214, 226 220 Z" fill="#d9823a"/></g>
+            <ellipse class="cat-body" cx="160" cy="232" rx="86" ry="58" fill="url(#cat-fur)"/>
+            <g class="cat-head">
+              <path class="cat-ear" d="M86 92 L 96 22 L 146 66 Z" fill="#d9823a"/>
+              <path class="cat-ear" d="M234 92 L 224 22 L 174 66 Z" fill="#d9823a"/>
+              <path d="M98 78 L 103 40 L 132 66 Z" fill="#f4a4a4"/>
+              <path d="M222 78 L 217 40 L 188 66 Z" fill="#f4a4a4"/>
+              <ellipse cx="160" cy="118" rx="88" ry="74" fill="url(#cat-fur)"/>
+              <path d="M140 52 L 146 80 M160 48 L 160 78 M180 52 L 174 80" stroke="#c2702e" stroke-width="6" stroke-linecap="round"/>
+              <g class="cat-eyes">
+                <g class="cat-eye" data-eye>
+                  <ellipse cx="124" cy="112" rx="20" ry="22" fill="#fffbe8"/>
+                  <ellipse class="cat-pupil" cx="124" cy="114" rx="9" ry="14" fill="#1b2140"/>
+                  <circle class="cat-glint" cx="119" cy="106" r="4" fill="#fff"/>
+                </g>
+                <g class="cat-eye" data-eye>
+                  <ellipse cx="196" cy="112" rx="20" ry="22" fill="#fffbe8"/>
+                  <ellipse class="cat-pupil" cx="196" cy="114" rx="9" ry="14" fill="#1b2140"/>
+                  <circle class="cat-glint" cx="191" cy="106" r="4" fill="#fff"/>
+                </g>
+              </g>
+              <g class="cat-happy" fill="none" stroke="#1b2140" stroke-width="6" stroke-linecap="round">
+                <path d="M106 116 Q 124 98 142 116"/>
+                <path d="M178 116 Q 196 98 214 116"/>
+              </g>
+              <path d="M152 140 L 168 140 L 160 150 Z" fill="#e97f8e"/>
+              <path d="M160 150 Q 160 162 146 162 M160 150 Q 160 162 174 162" fill="none" stroke="#1b2140" stroke-width="4" stroke-linecap="round"/>
+              <g stroke="#fff6e0" stroke-width="3" stroke-linecap="round" opacity=".85">
+                <path d="M96 140 L 50 132 M96 150 L 52 156"/>
+                <path d="M224 140 L 270 132 M224 150 L 268 156"/>
+              </g>
+              <ellipse cx="112" cy="146" rx="12" ry="7" fill="#f08f8f" opacity=".45"/>
+              <ellipse cx="208" cy="146" rx="12" ry="7" fill="#f08f8f" opacity=".45"/>
+            </g>
+            <ellipse cx="124" cy="284" rx="22" ry="12" fill="#f6b465"/>
+            <ellipse cx="196" cy="284" rx="22" ry="12" fill="#f6b465"/>
+          </svg>
+        </button>
+        <div class="hearts" aria-hidden="true"></div>
+        <p class="purr" role="status" aria-live="polite"></p>
+        <p class="stage-help" aria-hidden="true">Haz clic en el gato</p>
+      </div>
+      <div class="hobby-text">
+        <h2 id="animales-title"><span aria-hidden="true">🐾</span> Animales</h2>
+        <p>Me gustan mucho los animales. Los gatos tienen un sitio especial, como ya habrás notado por el de la corbata de arriba.</p>
+        <p class="try">El gato te sigue con la mirada. Acarícialo con un clic.</p>
+        <p class="counter">Caricias: <output class="pet-count">0</output></p>
+        <div class="fact">
+          <p class="fact-text" aria-live="polite">Los gatos pasan dormidos entre 12 y 16 horas al día.</p>
+          <button type="button" class="btn btn-ghost btn-small" data-action="fact">Otro dato curioso</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="contacto-title">
+      <h2 id="contacto-title">Contacto</h2>
       <p>¿Quieres hablar conmigo?</p>
       <p class="links">
-        <a class="button" href="mailto:mgonort206@g.educaand.es">📧 Escríbeme</a>
-        <a class="button secondary" href="https://github.com/Miguel290905">🐙 Mi GitHub</a>
+        <a class="btn" href="mailto:mgonort206@g.educaand.es">📧 Escríbeme</a>
+        <a class="btn btn-ghost" href="https://github.com/Miguel290905">🐙 Mi GitHub</a>
       </p>
     </section>
   </main>
