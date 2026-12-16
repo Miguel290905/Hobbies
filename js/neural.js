@@ -212,7 +212,7 @@ export function initNeural(stage) {
         ctx.fillRect(n.x + 16, n.y + 6, bw, 4);
         ctx.font = `500 11px "JetBrains Mono", ui-monospace, monospace`;
         ctx.fillStyle = '#a3abd6';
-        ctx.fillText(`${Math.round(p * 100)}%`, n.x + 20 + bw, n.y + 8);
+        ctx.fillText(`${Math.round(p * 100)} %`, n.x + 20 + bw, n.y + 8);
       }
     });
 
@@ -250,6 +250,11 @@ export function initNeural(stage) {
   }
 
   function start() {
+    // Con "menos movimiento" no hay animación de ambiente: se dibuja solo cuando algo cambia.
+    if (reduceMotion) {
+      redraw();
+      return;
+    }
     if (!raf && visible) {
       lastT = performance.now();
       raf = requestAnimationFrame(frame);
@@ -292,14 +297,18 @@ export function initNeural(stage) {
     acts = all;
     probs = all[all.length - 1];
     winner = probs.indexOf(Math.max(...probs));
+    if (button.getAttribute('aria-disabled') === 'true') return;
     result.textContent = '';
-    button.disabled = true;
+    // aria-disabled en vez de disabled: así el foco del teclado no se pierde.
+    button.setAttribute('aria-disabled', 'true');
 
     const finish = () => {
       wave = SIZES.length;
       const o = OUTPUTS[winner];
-      result.innerHTML = `La red dice: <strong>${o.emoji} ${o.name}</strong> (${Math.round(probs[winner] * 100)} %). <a href="${o.href}">Ir a ${o.name}</a>`;
-      button.disabled = false;
+      const here = stage.closest('section').id === o.href.slice(1);
+      const link = here ? '¡Ya estás aquí! 😄' : `<a href="${o.href}">Ir a ${o.name}</a>`;
+      result.innerHTML = `La red dice: <strong>${o.emoji} ${o.name}</strong> (${Math.round(probs[winner] * 100)} %). ${link}`;
+      button.removeAttribute('aria-disabled');
       button.textContent = 'Preguntar otra vez';
       redraw();
     };

@@ -270,9 +270,13 @@ export function createStage(stageEl, opts = {}) {
 
   function showTip(info, x, y, sticky) {
     if (!tip) return;
-    const strong = document.createElement('strong');
-    strong.textContent = info.title;
-    tip.replaceChildren(strong, info.text);
+    // Solo se reescribe el texto si cambia de pieza; si no, solo se mueve.
+    if (tip.dataset.title !== info.title) {
+      const strong = document.createElement('strong');
+      strong.textContent = info.title;
+      tip.replaceChildren(strong, info.text);
+      tip.dataset.title = info.title;
+    }
     const w = stageEl.clientWidth;
     const h = stageEl.clientHeight;
     const tw = tip.offsetWidth || 240;

@@ -188,7 +188,7 @@ function buildPC(stage, texts) {
   ram.position.set(-0.3, 0.55, 0.07);
   root.add(ram);
   stage.addPart('ram', ram, texts.ram);
-  addExplodable(ram, [0.6, 0.85, -0.45], -0.5);
+  addExplodable(ram, [1.0, 0.6, -0.45], -0.5);
 
   /* --- Tarjeta gráfica --- */
   const gpu = new THREE.Group();
@@ -333,9 +333,8 @@ export function init(stageEl) {
   });
 
   stage.onFrame((dt, t) => {
-    // Las aspas giran siempre (también con "menos movimiento" van despacio, para que se note que funcionan).
-    const spin = reduceMotion ? 0.15 : 1;
-    pc.fans.forEach((f) => (f.userData.rotor.rotation.z -= f.userData.speed * dt * spin));
+    // Las aspas giran; con "menos movimiento" se quedan quietas.
+    if (!reduceMotion) pc.fans.forEach((f) => (f.userData.rotor.rotation.z -= f.userData.speed * dt));
 
     if (explodeT !== explodeTarget) {
       const speed = reduceMotion ? 10 : 0.9;
@@ -345,8 +344,9 @@ export function init(stageEl) {
         // Cada pieza sale con un pequeño retraso respecto a la anterior.
         const delay = i * 0.04;
         const kk = ease(THREE.MathUtils.clamp((explodeT - delay) / (1 - delay), 0, 1));
-        p.object.position.copy(p.home).addScaledVector(p.offset, explodeTarget ? kk : k);
-        p.object.rotation.y = p.homeRot + p.spin * (explodeTarget ? kk : k);
+        // La misma curva al ir y al volver: si se pulsa a mitad, ninguna pieza salta.
+        p.object.position.copy(p.home).addScaledVector(p.offset, kk);
+        p.object.rotation.y = p.homeRot + p.spin * kk;
       });
       stage.state.zoom = 1 + 0.32 * k;
       pc.glass.material.opacity = 0.14 * (1 - 0.65 * k);

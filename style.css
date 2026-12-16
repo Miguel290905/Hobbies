@@ -146,7 +146,8 @@ kbd {
 }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -6px var(--accent); }
 .btn:active { transform: translateY(1px); }
-.btn[disabled] { opacity: 0.55; cursor: progress; transform: none; box-shadow: none; }
+.btn[disabled],
+.btn[aria-disabled="true"] { opacity: 0.55; cursor: progress; transform: none; box-shadow: none; }
 
 .btn-ghost {
   background: transparent;
@@ -362,14 +363,15 @@ main {
 .hobby-text p { margin: 0 0 1rem; max-width: 36em; }
 .hobby-text .try { color: var(--muted); font-size: 0.98rem; }
 .counter { font-size: 0.98rem; color: var(--muted); }
-.counter output {
+.counter output,
+.counter span {
   display: inline-block;
   min-width: 1.5ch;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
-.counter output.bump { animation: bump 0.45s var(--ease-out); }
+.counter .bump { animation: bump 0.45s var(--ease-out); }
 @keyframes bump { 40% { transform: scale(1.45); color: var(--rgb-ink); } }
 
 /* ---------- Vitrinas (escenas) ---------- */
@@ -617,6 +619,8 @@ html:not(.js) .stage-help { display: none; }
 .cat { display: block; width: 100%; height: auto; overflow: visible; }
 .cat-head { transform-origin: 160px 190px; transition: transform 0.4s var(--ease-out); }
 .cat-tail { transform-origin: 232px 236px; animation: tail 3.2s ease-in-out infinite; }
+.stage-cat.is-offscreen .cat-tail,
+.hero.is-offscreen .caret { animation-play-state: paused; }
 @keyframes tail { 50% { transform: rotate(-9deg); } }
 .cat-pupil, .cat-glint { transition: transform 0.08s linear; }
 .cat-eye { transform-box: fill-box; transform-origin: center; }

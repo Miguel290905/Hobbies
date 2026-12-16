@@ -28,6 +28,7 @@ export function nextMode() {
   const fixed = MODES[state.modeIndex];
   if (fixed !== null) state.hue = fixed;
   applyCss();
+  startLoop();
   state.listeners.forEach((fn) => fn(state.hue));
   return MODE_NAMES[state.modeIndex];
 }
@@ -41,23 +42,35 @@ function applyCss() {
   document.documentElement.style.setProperty('--rgb-h', state.hue.toFixed(1));
 }
 
-let last = performance.now();
+let last = 0;
 let lastCss = 0;
+let running = false;
 
+// En arcoíris el tono gira despacio. Con color fijo o con "menos movimiento" no hay bucle:
+// el color solo cambia al pulsar el botón.
 function tick(now) {
+  if (!isRainbow() || reduceMotion.matches) {
+    running = false;
+    return;
+  }
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
-  // En arcoíris el tono gira despacio; con "menos movimiento" se queda quieto.
-  if (isRainbow() && !reduceMotion.matches) {
-    state.hue = (state.hue + dt * 14) % 360;
-    // Actualizar la variable CSS unas 12 veces por segundo es suficiente y barato.
-    if (now - lastCss > 80) {
-      applyCss();
-      lastCss = now;
-    }
+  state.hue = (state.hue + dt * 14) % 360;
+  // Cambiar la variable CSS obliga al navegador a recalcular estilos: ~6 veces por segundo basta
+  // (son saltos de 2°, imperceptibles).
+  if (now - lastCss > 160) {
+    applyCss();
+    lastCss = now;
   }
   requestAnimationFrame(tick);
 }
 
+function startLoop() {
+  if (running || !isRainbow() || reduceMotion.matches) return;
+  running = true;
+  last = performance.now();
+  requestAnimationFrame(tick);
+}
+
 applyCss();
-requestAnimationFrame(tick);
+startLoop();

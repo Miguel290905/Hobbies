@@ -65,6 +65,7 @@ function initHero() {
   const title = hero.querySelector('.hero-title');
   const cmd = hero.querySelector('.boot-cmd');
   const letters = splitTitle(title);
+  new IntersectionObserver(([entry]) => hero.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(hero);
 
   // El titular no espera a que termine de escribirse el comando: aparece a la vez, para no tener
   // la página "vacía" más de un instante.
@@ -147,7 +148,9 @@ function initSpotlights() {
 function hasWebGL() {
   try {
     const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext(); // solo era una prueba: liberar el contexto
+    return !!gl;
   } catch {
     return false;
   }

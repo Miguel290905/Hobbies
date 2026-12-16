@@ -21,12 +21,16 @@ function buildScene(stage, texts) {
   stage.pivot.add(root);
 
   const alu = new THREE.MeshStandardMaterial({ color: 0xd4d8de, metalness: 1, roughness: 0.3, side: THREE.DoubleSide });
+  // El depósito "se calienta" cambiando su brillo: se fija el brillo base (negro) para que
+  // el resaltado al pasar el ratón no se quede con el tono caliente.
+  alu.userData.baseEmissive = new THREE.Color(0x000000);
+  alu.userData.baseEmissiveIntensity = 1;
   const aluUpper = alu.clone();
   const aluLid = alu.clone();
   const aluJoint = new THREE.MeshStandardMaterial({ color: 0xa9aeb8, metalness: 1, roughness: 0.42 });
   const bakelite = new THREE.MeshStandardMaterial({ color: 0x15161c, metalness: 0, roughness: 0.55 });
   const coffeeMat = new THREE.MeshStandardMaterial({ color: 0x3a2112, roughness: 0.25, metalness: 0 });
-  const cremaMat = new THREE.MeshStandardMaterial({ color: 0x4a2a14, roughness: 0.3, metalness: 0 });
+  const cremaMat = new THREE.MeshStandardMaterial({ color: 0x4a2a14, roughness: 0.55, metalness: 0, envMapIntensity: 0.25 });
 
   /* --- Moka --- */
   // La moka gira alrededor de su centro (no de la base) para servir: "mokaPivot" es ese punto.
@@ -59,7 +63,7 @@ function buildScene(stage, texts) {
     SEG
   );
   const upper = new THREE.Mesh(upperGeo, aluUpper);
-  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.48, 12), aluJoint);
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.48, 12), aluJoint.clone());
   column.position.y = 1.34;
   const spout = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 4), aluUpper);
   spout.rotation.z = -Math.PI / 2 - 0.35;
@@ -89,7 +93,8 @@ function buildScene(stage, texts) {
   lidHinge.position.set(-0.57, 1.9, 0);
   const lid = new THREE.Mesh(new THREE.LatheGeometry([V(0.6, 0), V(0.58, 0.02), V(0.48, 0.1), V(0.18, 0.16), V(0, 0.17)], SEG), aluLid);
   lid.position.x = 0.57;
-  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.1, 12), bakelite);
+  // Material propio (no compartido con el asa) para que al señalar una pieza no se ilumine la otra.
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.1, 12), bakelite.clone());
   knob.position.set(0.57, 0.21, 0);
   lidHinge.add(lid, knob);
 
@@ -269,7 +274,8 @@ export function init(stageEl) {
     brewing = true;
     t = 0;
     cupStart = cupLevel;
-    button.disabled = true;
+    // aria-disabled en vez de disabled: así el foco del teclado no se pierde.
+    button.setAttribute('aria-disabled', 'true');
     button.textContent = 'Preparando…';
     stage.interacted();
   });
@@ -306,7 +312,9 @@ export function init(stageEl) {
     heatColor.setRGB(0.05 * span(T, 0.6, 3), 0.012 * span(T, 0.6, 3), 0).multiplyScalar(1 - span(T, 3.2, 6));
     s.alu.emissive.copy(heatColor);
 
-    s.lidHinge.rotation.z = 1.15 * (span(T, 0.1, 0.7) - span(T, 3.2, 3.8));
+    // Con "menos movimiento" la moka no se mueve (ni tapa, ni viaje, ni inclinación): solo se llena la taza.
+    const motion = reduceMotion ? 0 : 1;
+    s.lidHinge.rotation.z = motion * 1.15 * (span(T, 0.1, 0.7) - span(T, 3.2, 3.8));
 
     const rise = span(T, 1.4, 3.2);
     const drain = span(T, 4.9, 6.6);
@@ -321,9 +329,9 @@ export function init(stageEl) {
     // Ir a la taza, inclinarse, servir y volver
     const go = span(T, 3.8, 4.9);
     const back = span(T, 6.6, 7.8);
-    const k = go * (1 - back);
+    const k = motion * go * (1 - back);
     s.moka.position.lerpVectors(s.mokaHome, pourPos, k);
-    s.moka.rotation.z = -1.0 * span(T, 4.4, 5.1) * (1 - span(T, 6.4, 7.1));
+    s.moka.rotation.z = motion * -1.0 * span(T, 4.4, 5.1) * (1 - span(T, 6.4, 7.1));
 
     // Si la taza ya tenía café, primero "se lo bebe" alguien.
     const before = cupStart * (1 - span(T, 0, 0.8));
@@ -331,7 +339,7 @@ export function init(stageEl) {
     cupLevel = Math.max(before, pour);
     setCupCoffee(cupLevel);
 
-    const pouring = T > 5.0 && T < 6.6;
+    const pouring = !reduceMotion && T > 5.0 && T < 6.6;
     s.stream.visible = pouring;
     if (pouring) {
       s.spoutTip.getWorldPosition(tmpA);
@@ -352,7 +360,7 @@ export function init(stageEl) {
       count += 1;
       saveCount(KEY, count);
       showCount(counter, count);
-      button.disabled = false;
+      button.removeAttribute('aria-disabled');
       button.textContent = 'Otro café';
     }
   }

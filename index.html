@@ -57,7 +57,7 @@
       <div class="stage stage-3d" data-scene="pc">
         <img class="stage-poster" src="img/pc.webp" alt="" width="1200" height="900" loading="lazy">
         <p class="stage-fallback">🖥️ Aquí aparece un PC en 3D que puedes girar y desmontar. Tu navegador no puede mostrarlo, pero el resto de la página funciona igual.</p>
-        <div class="stage-tip" role="status" aria-live="polite"></div>
+        <div class="stage-tip" aria-hidden="true"></div>
         <div class="stage-controls">
           <button type="button" class="btn" data-action="explode" aria-pressed="false">Desmontar</button>
           <button type="button" class="btn btn-ghost" data-action="rgb">Cambiar luces</button>
@@ -97,7 +97,7 @@
       <div class="stage stage-3d stage-warm" data-scene="moka">
         <img class="stage-poster" src="img/moka.webp" alt="" width="1200" height="900" loading="lazy">
         <p class="stage-fallback">☕ Aquí aparece una cafetera moka en 3D que prepara café. Tu navegador no puede mostrarla, pero el resto de la página funciona igual.</p>
-        <div class="stage-tip" role="status" aria-live="polite"></div>
+        <div class="stage-tip" aria-hidden="true"></div>
         <div class="stage-controls">
           <button type="button" class="btn btn-warm" data-action="brew">Preparar café</button>
         </div>
@@ -120,7 +120,7 @@
             <dt data-part="asa">Asa</dt>
             <dd>No se calienta, así que se puede servir sin quemarse.</dd>
             <dt data-part="taza">Taza</dt>
-            <dd>La primera del día. Sin ella no arranco.</dd>
+            <dd>La primera del día, y la que más se disfruta.</dd>
             <dt data-part="fogon">Fogón</dt>
             <dd>A fuego medio: si está muy fuerte, el café sale amargo.</dd>
           </dl>
@@ -138,11 +138,11 @@
           </div>
           <form class="term-form" autocomplete="off">
             <label class="term-prompt" for="term-input">miguel@hobbies:~$</label>
-            <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send" aria-describedby="term-chips-label">
+            <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send">
           </form>
         </div>
         <div class="term-chips">
-          <span id="term-chips-label" class="term-chips-label">Prueba:</span>
+          <span class="term-chips-label">Prueba:</span>
           <button type="button" class="chip" data-cmd="neofetch">neofetch</button>
           <button type="button" class="chip" data-cmd="docker ps">docker ps</button>
           <button type="button" class="chip" data-cmd="ls">ls</button>
@@ -231,7 +231,7 @@
         <h2 id="animales-title"><span aria-hidden="true">🐾</span> Animales</h2>
         <p>Me gustan mucho los animales. Los gatos tienen un sitio especial, como ya habrás notado por el de la corbata de arriba.</p>
         <p class="try">El gato te sigue con la mirada. Acarícialo con un clic.</p>
-        <p class="counter">Caricias: <output class="pet-count">0</output></p>
+        <p class="counter">Caricias: <span class="pet-count">0</span></p>
         <div class="fact">
           <p class="fact-text" aria-live="polite">Los gatos pasan dormidos entre 12 y 16 horas al día.</p>
           <button type="button" class="btn btn-ghost btn-small" data-action="fact">Otro dato curioso</button>

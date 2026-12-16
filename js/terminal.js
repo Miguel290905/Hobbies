@@ -25,6 +25,9 @@ function uptime() {
   return m > 0 ? `${m} min ${s % 60} s` : `${s} s`;
 }
 
+// Búsqueda segura: evita que "constructor" o "__proto__" se tomen como comandos o archivos.
+const own = (obj, key) => (Object.hasOwn(obj, key) ? obj[key] : undefined);
+
 function esc(text) {
   return text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
@@ -60,7 +63,8 @@ const COMMANDS = {
         '<span class="ok">Hobbies:</span> 5',
         '<span class="ok">Combustible:</span> café de moka',
       ];
-      return logo.map((l, i) => `<span class="warn">${esc(l)}</span>  ${info[i] || ''}`).join('\n');
+      // El dibujo del pingüino se oculta a los lectores de pantalla (lo leerían símbolo a símbolo).
+      return logo.map((l, i) => `<span class="warn" aria-hidden="true">${esc(l)}</span>  ${info[i] || ''}`).join('\n');
     },
   },
   ls: {
@@ -76,7 +80,7 @@ const COMMANDS = {
   cd: {
     desc: 'va a una sección (p. ej. cd cafe)',
     run: (args) => {
-      const target = SECTIONS[(args[0] || '').replace(/\/$/, '').toLowerCase()];
+      const target = own(SECTIONS, (args[0] || '').replace(/\/$/, '').toLowerCase());
       if (!args[0]) return 'Uso: cd &lt;sección&gt;. Prueba con <span class="ok">ls</span> para verlas.';
       if (!target) return `<span class="err">cd: no existe la sección "${esc(args[0])}"</span>`;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,8 +92,8 @@ const COMMANDS = {
     desc: 'muestra un archivo (p. ej. cat sobre-mi.txt)',
     run: (args) => {
       if (!args[0]) return 'Uso: cat &lt;archivo&gt;';
-      if (FILES[args[0]]) return esc(FILES[args[0]]);
-      if (SECTIONS[args[0].replace(/\/$/, '')]) return `<span class="err">cat: ${esc(args[0])}: es un directorio</span>`;
+      if (own(FILES, args[0])) return esc(FILES[args[0]]);
+      if (own(SECTIONS, args[0].replace(/\/$/, ''))) return `<span class="err">cat: ${esc(args[0])}: es un directorio</span>`;
       return `<span class="err">cat: ${esc(args[0])}: no existe el archivo</span>`;
     },
   },
@@ -130,7 +134,7 @@ const COMMANDS = {
     run: (args) => {
       if (args.join(' ').startsWith('rm')) return '<span class="warn">Buen intento 😄 Aquí no se borra nada.</span>';
       if (args[0] === 'cafe' || args[0] === 'café') return '<span class="ok">Preparando café con permisos de administrador… ☕</span>';
-      return '<span class="warn">miguel no está en el archivo sudoers. Este incidente será reportado (al gato).</span>';
+      return '<span class="warn">miguel no está en el archivo sudoers. Se informará de este incidente (al gato).</span>';
     },
   },
   exit: { hidden: true, run: () => 'No puedes irte todavía: aún no has visto el gato 🐾' },
@@ -159,7 +163,7 @@ export function initTerminal(root) {
     term.history.push(line);
     term.cursor = term.history.length;
     const [name, ...args] = line.split(/\s+/);
-    const cmd = COMMANDS[name.toLowerCase()];
+    const cmd = own(COMMANDS, name.toLowerCase());
     if (!cmd) {
       print(`<span class="err">${esc(name)}: orden no encontrada.</span> Escribe <span class="ok">ayuda</span> para ver las disponibles.`);
       return;

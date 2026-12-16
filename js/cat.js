@@ -70,6 +70,7 @@ export function initCat(stage) {
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    stage.classList.toggle('is-offscreen', !visible);
   }).observe(stage);
 
   /* --- Parpadeo --- */
