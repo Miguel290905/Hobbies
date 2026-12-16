@@ -174,8 +174,9 @@ export function createStage(stageEl, opts = {}) {
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
-  canvas.addEventListener('pointerleave', () => {
-    if (!state.dragging) {
+  canvas.addEventListener('pointerleave', (e) => {
+    // Con el dedo, el navegador lanza "pointerleave" justo al levantarlo: ahí no se debe cerrar la explicación.
+    if (e.pointerType === 'mouse' && !state.dragging) {
       setHover(null);
       hideTip();
     }
