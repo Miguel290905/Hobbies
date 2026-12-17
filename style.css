@@ -49,26 +49,11 @@
   --nav-h: 56px;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
 
+  --scrim: rgba(3, 5, 13, 0.88);
+
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #eef1fa;
-    --bg-2: #e3e8f6;
-    --surface: #ffffff;
-    --text: #141a33;
-    --muted: #4c5478;
-    --line: rgba(20, 26, 51, 0.14);
-    --accent: #3d4fe0;
-    --accent-text: #ffffff;
-    --warm: #9a5a1c;
-    --warm-text: #ffffff;
-    --rgb: hsl(var(--rgb-h) 80% 40%);
-    --rgb-ink: var(--accent);
-    color-scheme: light;
-  }
-}
 
 *,
 *::before,
@@ -94,6 +79,39 @@ body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
+
+/* ---------- Fondo: la Tierra desde el espacio (js/earth.js) ---------- */
+/* Sin WebGL o sin JS se queda este cielo con estrellas hecho con CSS. */
+.space {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* el más alto: así no cambia de tamaño al ocultarse la barra del navegador en el móvil */
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8, transparent),
+    radial-gradient(1px 1px at 68% 9%, #fff9, transparent),
+    radial-gradient(1.5px 1.5px at 85% 32%, #fffb, transparent),
+    radial-gradient(1px 1px at 33% 61%, #fff7, transparent),
+    radial-gradient(1px 1px at 52% 84%, #fff8, transparent),
+    radial-gradient(1.5px 1.5px at 22% 92%, #fffa, transparent),
+    radial-gradient(1px 1px at 91% 71%, #fff8, transparent),
+    radial-gradient(1px 1px at 45% 27%, #fff6, transparent),
+    radial-gradient(120% 80% at 80% 110%, #12204d 0%, transparent 60%),
+    #03050d;
+}
+.space canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+.space.is-ready canvas { opacity: 1; }
 
 img { max-width: 100%; }
 
@@ -712,6 +730,39 @@ footer {
   border-top: 1px solid var(--line);
 }
 footer p { margin: 0; }
+
+/* ---------- Sombra detrás del texto ----------
+   El fondo (la Tierra) puede quedar detrás de cualquier columna. Para que el texto se lea siempre,
+   cada bloque lleva detrás una mancha oscura de bordes difuminados (sin caja visible). */
+.hero-text,
+.hobby-text,
+.contact h2,
+.contact > p,
+footer p {
+  /* Sin isolation: así la sombra baja a la capa común, por debajo de TODO el contenido
+     (si cada bloque tuviera su propia capa, la sombra de un párrafo taparía al título de encima). */
+  position: relative;
+}
+.contact h2,
+.contact > p,
+footer p {
+  width: fit-content;
+  margin-inline: auto;
+}
+.hero-text::before,
+.hobby-text::before,
+.contact h2::before,
+.contact > p::before,
+footer p::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 40px;
+  background: var(--scrim);
+  box-shadow: 0 0 56px 36px var(--scrim);
+  pointer-events: none;
+}
 
 /* ---------- Móvil ---------- */
 

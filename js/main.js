@@ -156,9 +156,11 @@ function hasWebGL() {
   }
 }
 
+const webgl = hasWebGL();
+
 function initScenes() {
   const stages = document.querySelectorAll('[data-scene]');
-  if (!hasWebGL()) {
+  if (!webgl) {
     stages.forEach((s) => s.classList.add('no-webgl'));
     return;
   }
@@ -185,12 +187,28 @@ function initScenes() {
   stages.forEach((s) => io.observe(s));
 }
 
+/* ---------- Fondo: la Tierra desde el espacio ---------- */
+
+function initSpace() {
+  const layer = document.querySelector('.space');
+  if (!layer || !webgl) return; // se queda el cielo de CSS
+  // Se carga cuando la página ya está lista, para no retrasar lo primero que se ve.
+  const start = () =>
+    import('./earth.js')
+      .then((mod) => mod.initEarth(layer))
+      .catch((err) => console.error(err));
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
+  if (document.readyState === 'complete') idle(start);
+  else addEventListener('load', () => idle(start), { once: true });
+}
+
 /* ---------- Arranque ---------- */
 
 initHero();
 initNav();
 initSpotlights();
 initScenes();
+initSpace();
 initTerminal(document.querySelector('[data-terminal]'));
 initNeural(document.querySelector('[data-neural]'));
 initPet(document.querySelector('[data-pet]'));
