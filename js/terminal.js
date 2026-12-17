@@ -171,7 +171,36 @@ export function initTerminal(root) {
     }
     const result = cmd.run(args, term);
     if (result != null) print(result);
+    refreshChips(line);
   };
+
+  /* Botones de sugerencia: cuando usas un comando (pulsando o escribiendo), su botón
+     se cambia por otro que aún no hayas probado, para ir descubriendo la terminal. */
+  const SUGGESTIONS = [
+    'neofetch', 'docker ps', 'ls', 'cd cafe', 'ayuda', 'whoami', 'cat sobre-mi.txt', 'uptime',
+    'fecha', 'cat hobbies.txt', 'historial', 'sudo cafe', 'echo hola mundo', 'cd animales',
+  ];
+  const chips = [...root.parentElement.querySelectorAll('.chip')];
+  const used = new Set();
+  function refreshChips(line) {
+    const key = line.toLowerCase().replace(/\s+/g, ' ');
+    used.add(key);
+    const chip = chips.find((c) => c.dataset.cmd === key);
+    if (!chip) return;
+    const shown = new Set(chips.map((c) => c.dataset.cmd));
+    let next = SUGGESTIONS.find((cmd) => !used.has(cmd) && !shown.has(cmd));
+    if (!next) {
+      // Ya lo has probado todo: vuelven a salir, empezando por los que no están a la vista.
+      used.clear();
+      next = SUGGESTIONS.find((cmd) => !shown.has(cmd));
+    }
+    if (!next) return;
+    chip.dataset.cmd = next;
+    chip.textContent = next;
+    chip.classList.remove('is-new');
+    void chip.offsetWidth; // reinicia la animación
+    chip.classList.add('is-new');
+  }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -212,8 +241,9 @@ export function initTerminal(root) {
     if (!window.getSelection().toString()) input.focus({ preventScroll: true });
   });
 
-  root.parentElement.querySelectorAll('.chip').forEach((chip) => {
+  chips.forEach((chip) => {
     chip.addEventListener('click', () => run(chip.dataset.cmd));
+    chip.addEventListener('animationend', () => chip.classList.remove('is-new'));
   });
 
   // La primera vez que la terminal aparece en pantalla, "alguien" escribe neofetch.

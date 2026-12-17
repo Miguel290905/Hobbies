@@ -18,6 +18,24 @@ function rgbMaterial() {
 
 const glowTexture = radialTexture('rgba(255,255,255,0.9)', 'rgba(255,255,255,0)');
 
+/** Serigrafía de la tapa del procesador (texto oscuro sobre fondo transparente). */
+function cpuLabelTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(30, 34, 48, 0.85)';
+  g.textAlign = 'center';
+  g.font = '700 44px system-ui, sans-serif';
+  g.fillText('MIGUEL', 128, 92);
+  g.font = '600 30px system-ui, sans-serif';
+  g.fillText('CORE M8', 128, 140);
+  g.font = '22px monospace';
+  g.fillText('8C/16T 4.8GHz', 128, 186);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 /** Ventilador con aspas que giran. Mira hacia +Z. */
 function makeFan(size, ringMat) {
   const fan = new THREE.Group();
@@ -77,8 +95,9 @@ function buildPC(stage, texts) {
   const fans = [];
   const explodable = []; // { object, home: Vector3, offset: Vector3, spin }
 
-  const addExplodable = (object, offset, spin = 0) => {
-    explodable.push({ object, home: object.position.clone(), offset: new THREE.Vector3(...offset), spin, homeRot: object.rotation.y });
+  // grow: cuánto crece la pieza al desmontar (para que las muy pequeñas se vean bien).
+  const addExplodable = (object, offset, spin = 0, grow = 0) => {
+    explodable.push({ object, home: object.position.clone(), offset: new THREE.Vector3(...offset), spin, grow, homeRot: object.rotation.y });
   };
 
   /* --- Caja --- */
@@ -142,12 +161,42 @@ function buildPC(stage, texts) {
     slot.position.set(0.03, -0.25 - i * 0.18, -0.1);
     board.add(slot);
   }
+  // Zócalo del procesador (forma parte de la placa: se queda en ella al desmontar)
+  const socket = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.27, 0.27), metal(0x8a93a8, 0.4, 0.85));
+  socket.position.set(0.02, 0.3, -0.1);
+  board.add(socket);
+  const socketBed = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.21, 0.21), metal(0x14182a, 0.8, 0.1));
+  socketBed.position.set(0.022, 0.3, -0.1);
+  board.add(socketBed);
   board.position.set(-0.445, 0.25, -0.25);
   root.add(board);
   stage.addPart('placa', board, texts.placa);
   addExplodable(board, [0.12, 0, 0]);
 
-  /* --- Procesador con disipador de torre --- */
+  /* --- Procesador: sustrato verde, tapa metálica (IHS) con su serigrafía y el triangulito dorado --- */
+  const cpu = new THREE.Group();
+  const substrate = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.2, 0.2), metal(0x1f6b45, 0.6, 0.2));
+  cpu.add(substrate);
+  const ihs = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.16, 0.16), metal(0xc3c9d6, 0.28, 0.95));
+  ihs.position.x = 0.016;
+  cpu.add(ihs);
+  const label = new THREE.Mesh(
+    new THREE.BoxGeometry(0.001, 0.13, 0.13),
+    new THREE.MeshStandardMaterial({ map: cpuLabelTexture(), transparent: true, roughness: 0.5, metalness: 0.3 }),
+  );
+  label.position.x = 0.0265;
+  cpu.add(label);
+  const pin1 = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.022, 0.022), metal(0xd4a83a, 0.3, 1));
+  pin1.position.set(0.008, -0.085, 0.085);
+  pin1.rotation.x = Math.PI / 4;
+  cpu.add(pin1);
+  // Encajado en el zócalo, justo debajo de la base del disipador
+  cpu.position.set(-0.414, 0.55, -0.35);
+  root.add(cpu);
+  stage.addPart('cpu', cpu, texts.cpu);
+  addExplodable(cpu, [1.2, -0.05, -1.75], 0, 0.7);
+
+  /* --- Disipador de torre con su ventilador --- */
   const cooler = new THREE.Group();
   const finMat = metal(0xb9c2d6, 0.3, 0.95);
   for (let i = 0; i < 16; i++) {
@@ -162,7 +211,7 @@ function buildPC(stage, texts) {
     cooler.add(pipe);
   });
   const base = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.2, 0.2), metal(0x9aa3b5, 0.3, 0.9));
-  base.position.set(0.03, 0, 0);
+  base.position.set(0.072, 0, 0); // apoyada sobre la tapa del procesador
   cooler.add(base);
   const coolerFan = makeFan(0.46, newRgb());
   coolerFan.position.set(0.25, 0, 0.21);
@@ -170,7 +219,7 @@ function buildPC(stage, texts) {
   fans.push(coolerFan);
   cooler.position.set(-0.43, 0.55, -0.35);
   root.add(cooler);
-  stage.addPart('cpu', cooler, texts.cpu);
+  stage.addPart('disipador', cooler, texts.disipador);
   addExplodable(cooler, [0.75, 0.55, -1.25], 0.6);
 
   /* --- Memoria RAM --- */
@@ -347,6 +396,7 @@ export function init(stageEl) {
         // La misma curva al ir y al volver: si se pulsa a mitad, ninguna pieza salta.
         p.object.position.copy(p.home).addScaledVector(p.offset, kk);
         p.object.rotation.y = p.homeRot + p.spin * kk;
+        if (p.grow) p.object.scale.setScalar(1 + p.grow * kk);
       });
       stage.state.zoom = 1 + 0.32 * k;
       pc.glass.material.opacity = 0.14 * (1 - 0.65 * k);

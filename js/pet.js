@@ -5,14 +5,15 @@ import { loadCount, saveCount, showCount } from './store.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Datos comprobados (diciembre de 2026): Fermilab, RAE, manual veterinario MSD y tablas veterinarias.
 const FACTS = [
-  'Los hurones duermen entre 14 y 18 horas al día.',
+  'En 1971 una hurona llamada Felicia trabajó en Fermilab, un laboratorio de física de partículas de EE. UU.: recorría con un cordel atado las tuberías del acelerador para poder limpiarlas por dentro.',
   'Cuando están contentos dan saltitos de lado y hacen un ruidito que en inglés se llama «dooking».',
-  'Su nombre científico viene del latín «fur», que significa ladrón: les encanta esconder cosas.',
+  'La palabra «hurón» viene del latín «fur», que significa ladrón. Les pega: les encanta llevarse y esconder cosas.',
+  'Pueden dormir hasta 18 horas al día, repartidas en muchas siestas.',
   'Son mustélidos, de la misma familia que las nutrias, los tejones y las comadrejas.',
-  'Al nacer, un hurón pesa unos 10 gramos.',
-  'Se domesticaron hace más de 2000 años.',
-  'Su columna es tan flexible que pueden darse la vuelta dentro de un tubo estrecho.',
+  'Al nacer, un hurón pesa entre 6 y 12 gramos, más o menos lo que una moneda de 2 €.',
+  'Se domesticaron hace más de 2000 años y durante siglos se usaron para cazar conejos.',
   'En inglés, a un grupo de hurones se le llama «business».',
 ];
 

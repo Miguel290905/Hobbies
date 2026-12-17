@@ -577,6 +577,15 @@ html:not(.js) .stage-help { display: none; }
   transition: border-color 0.2s, background-color 0.2s;
 }
 .chip:hover { border-color: var(--rgb); background: rgba(124, 140, 255, 0.08); }
+.chip.is-new { animation: chip-new 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3); border-color: var(--rgb); }
+@keyframes chip-new {
+  from { opacity: 0; transform: translateY(6px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip.is-new { animation: chip-fade 0.4s ease-out; } /* sin movimiento, solo aparece */
+}
+@keyframes chip-fade { from { opacity: 0; } }
 
 /* ---------- Red neuronal ---------- */
 
