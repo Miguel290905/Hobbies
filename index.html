@@ -94,35 +94,54 @@
 
     <!-- CAFÉ -->
     <section class="hobby" id="cafe" aria-labelledby="cafe-title">
-      <div class="stage stage-3d stage-warm" data-scene="moka">
-        <img class="stage-poster" src="img/moka.webp" alt="" width="1200" height="900" loading="lazy">
-        <p class="stage-fallback">☕ Aquí aparece una cafetera moka en 3D que prepara café. Tu navegador no puede mostrarla, pero el resto de la página funciona igual.</p>
+      <div class="stage stage-3d stage-warm" data-scene="espresso">
+        <img class="stage-poster" src="img/cafetera.webp" alt="" width="1200" height="900" loading="lazy">
+        <p class="stage-fallback">☕ Aquí aparece una cafetera de bar en 3D que prepara café y se desmonta pieza a pieza. Tu navegador no puede mostrarla, pero el resto de la página funciona igual.</p>
         <div class="stage-tip" aria-hidden="true"></div>
         <div class="stage-controls">
           <button type="button" class="btn btn-warm" data-action="brew">Preparar café</button>
+          <button type="button" class="btn btn-ghost" data-action="explode" aria-pressed="false">Desmontar</button>
         </div>
         <p class="stage-help" aria-hidden="true">Arrastra para girar</p>
       </div>
       <div class="hobby-text">
         <h2 id="cafe-title"><span aria-hidden="true">☕</span> Café</h2>
         <p>Soy de los que se prepara el café en casa, con cafetera moka y molinillo. Mi día no arranca sin uno.</p>
-        <p class="try">Pulsa <strong>Preparar café</strong> y mira cómo sube.</p>
+        <p class="try">Esta es una cafetera de bar de dos grupos. Pulsa <strong>Preparar café</strong> para sacar dos espressos, o <strong>Desmontar</strong> para ver todas sus piezas.</p>
         <p class="counter">Cafés que has preparado aquí: <output class="coffee-count">0</output></p>
         <details class="parts">
-          <summary>Cómo funciona una moka</summary>
-          <dl data-parts="moka">
-            <dt data-part="deposito">Depósito</dt>
-            <dd>Se llena de agua hasta la válvula. Al calentarse, la presión empuja el agua hacia arriba.</dd>
-            <dt data-part="filtro">Filtro</dt>
-            <dd>Va entre las dos partes, con el café molido sin apretar. El agua lo atraviesa al subir.</dd>
-            <dt data-part="colector">Colector</dt>
-            <dd>Aquí sale el café ya hecho. Cuando empieza a borbotear, se quita del fuego.</dd>
-            <dt data-part="asa">Asa</dt>
-            <dd>No se calienta, así que se puede servir sin quemarse.</dd>
-            <dt data-part="taza">Taza</dt>
-            <dd>La primera del día, y la que más se disfruta.</dd>
-            <dt data-part="fogon">Fogón</dt>
-            <dd>A fuego medio: si está muy fuerte, el café sale amargo.</dd>
+          <summary>Cómo funciona una cafetera de bar</summary>
+          <dl data-parts="espresso">
+            <dt data-part="tolva">Tolva</dt>
+            <dd>El depósito de arriba del molinillo, donde van los granos de café.</dd>
+            <dt data-part="molinillo">Molinillo</dt>
+            <dd>Muele el grano justo antes de cada café, para que no pierda aroma.</dd>
+            <dt data-part="portafiltro">Portafiltros</dt>
+            <dd>Lleva el café molido y prensado. Se encaja en el grupo girándolo.</dd>
+            <dt data-part="bomba">Bomba</dt>
+            <dd>Empuja el agua a unos 9 bares de presión para que atraviese el café.</dd>
+            <dt data-part="caldera">Caldera</dt>
+            <dd>Mantiene el agua caliente y a presión: da el agua del café y el vapor para la leche.</dd>
+            <dt data-part="grupo">Grupos</dt>
+            <dd>Por aquí sale el agua caliente hacia el café. Esta máquina tiene dos, para hacer varios cafés a la vez.</dd>
+            <dt data-part="manometro">Manómetro</dt>
+            <dd>Marca la presión. Mientras sale el café, la aguja sube hasta unos 9 bares.</dd>
+            <dt data-part="botonera">Botoneras</dt>
+            <dd>Cada botón suelta una cantidad de agua fija: café corto, café largo, dos cafés…</dd>
+            <dt data-part="centralita">Centralita</dt>
+            <dd>El cerebro de la máquina: controla la temperatura, las dosis y el nivel de agua.</dd>
+            <dt data-part="vapor">Lanza de vapor</dt>
+            <dd>Saca vapor para calentar y montar la leche.</dd>
+            <dt data-part="aguacaliente">Lanza de agua caliente</dt>
+            <dd>Para infusiones o para alargar un café.</dd>
+            <dt data-part="calientatazas">Calientatazas</dt>
+            <dd>Está encima de la caldera: las tazas se calientan para que el café no se enfríe al servirlo.</dd>
+            <dt data-part="paneles">Paneles laterales</dt>
+            <dd>Cubren y protegen el interior, y le dan el color a la máquina.</dd>
+            <dt data-part="bandeja">Bandeja y rejilla</dt>
+            <dd>Recogen las gotas y el agua que cae al limpiar los grupos.</dd>
+            <dt data-part="tazas">Tazas</dt>
+            <dd>Un espresso son unos 25 o 30 ml: poca cantidad y mucho sabor.</dd>
           </dl>
         </details>
       </div>
@@ -176,64 +195,70 @@
 
     <!-- ANIMALES -->
     <section class="hobby" id="animales" aria-labelledby="animales-title">
-      <div class="stage stage-cat" data-cat>
-        <button type="button" class="cat-button" aria-label="Acariciar al gato">
-          <svg class="cat" viewBox="0 0 320 300" aria-hidden="true">
+      <div class="stage stage-pet" data-pet>
+        <button type="button" class="pet-button" aria-label="Acariciar al hurón">
+          <svg class="pet" viewBox="0 0 320 320" aria-hidden="true">
             <defs>
-              <radialGradient id="cat-fur" cx="50%" cy="40%" r="65%">
-                <stop offset="0" stop-color="#f6b465"/>
-                <stop offset="1" stop-color="#d9823a"/>
+              <radialGradient id="pet-fur" cx="50%" cy="35%" r="70%">
+                <stop offset="0" stop-color="#f7ead2"/>
+                <stop offset="1" stop-color="#dcc39a"/>
               </radialGradient>
+              <linearGradient id="pet-legs" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8a6446"/>
+                <stop offset="1" stop-color="#5b3f2b"/>
+              </linearGradient>
             </defs>
-            <g class="cat-tail"><path d="M232 238 C 290 230, 300 170, 270 140 C 258 128, 246 136, 254 148 C 274 176, 262 214, 226 220 Z" fill="#d9823a"/></g>
-            <ellipse class="cat-body" cx="160" cy="232" rx="86" ry="58" fill="url(#cat-fur)"/>
-            <g class="cat-head">
-              <path class="cat-ear" d="M86 92 L 96 22 L 146 66 Z" fill="#d9823a"/>
-              <path class="cat-ear" d="M234 92 L 224 22 L 174 66 Z" fill="#d9823a"/>
-              <path d="M98 78 L 103 40 L 132 66 Z" fill="#f4a4a4"/>
-              <path d="M222 78 L 217 40 L 188 66 Z" fill="#f4a4a4"/>
-              <ellipse cx="160" cy="118" rx="88" ry="74" fill="url(#cat-fur)"/>
-              <path d="M140 52 L 146 80 M160 48 L 160 78 M180 52 L 174 80" stroke="#c2702e" stroke-width="6" stroke-linecap="round"/>
-              <g class="cat-eyes">
-                <g class="cat-eye" data-eye>
-                  <ellipse cx="124" cy="112" rx="20" ry="22" fill="#fffbe8"/>
-                  <ellipse class="cat-pupil" cx="124" cy="114" rx="9" ry="14" fill="#1b2140"/>
-                  <circle class="cat-glint" cx="119" cy="106" r="4" fill="#fff"/>
-                </g>
-                <g class="cat-eye" data-eye>
-                  <ellipse cx="196" cy="112" rx="20" ry="22" fill="#fffbe8"/>
-                  <ellipse class="cat-pupil" cx="196" cy="114" rx="9" ry="14" fill="#1b2140"/>
-                  <circle class="cat-glint" cx="191" cy="106" r="4" fill="#fff"/>
-                </g>
-              </g>
-              <g class="cat-happy" fill="none" stroke="#1b2140" stroke-width="6" stroke-linecap="round">
-                <path d="M106 116 Q 124 98 142 116"/>
-                <path d="M178 116 Q 196 98 214 116"/>
-              </g>
-              <path d="M152 140 L 168 140 L 160 150 Z" fill="#e97f8e"/>
-              <path d="M160 150 Q 160 162 146 162 M160 150 Q 160 162 174 162" fill="none" stroke="#1b2140" stroke-width="4" stroke-linecap="round"/>
-              <g stroke="#fff6e0" stroke-width="3" stroke-linecap="round" opacity=".85">
-                <path d="M96 140 L 50 132 M96 150 L 52 156"/>
-                <path d="M224 140 L 270 132 M224 150 L 268 156"/>
-              </g>
-              <ellipse cx="112" cy="146" rx="12" ry="7" fill="#f08f8f" opacity=".45"/>
-              <ellipse cx="208" cy="146" rx="12" ry="7" fill="#f08f8f" opacity=".45"/>
+            <g class="pet-tail"><path d="M206 286 C 252 292, 292 268, 296 226 C 298 206, 284 200, 278 214 C 270 246, 246 262, 204 262 Z" fill="url(#pet-legs)"/></g>
+            <g class="pet-body">
+              <path d="M112 300 C 98 250, 104 196, 126 166 C 140 150, 180 150, 194 166 C 216 196, 222 250, 208 300 Z" fill="url(#pet-fur)"/>
+              <path d="M112 300 C 106 276, 106 256, 112 240 C 130 262, 190 262, 208 240 C 214 256, 214 276, 208 300 Z" fill="url(#pet-legs)" opacity=".9"/>
+              <ellipse cx="128" cy="304" rx="24" ry="11" fill="#5b3f2b"/>
+              <ellipse cx="192" cy="304" rx="24" ry="11" fill="#5b3f2b"/>
+              <ellipse class="pet-paw" cx="140" cy="200" rx="13" ry="16" fill="#6e4e36"/>
+              <ellipse class="pet-paw" cx="180" cy="200" rx="13" ry="16" fill="#6e4e36"/>
             </g>
-            <ellipse cx="124" cy="284" rx="22" ry="12" fill="#f6b465"/>
-            <ellipse cx="196" cy="284" rx="22" ry="12" fill="#f6b465"/>
+            <g class="pet-head">
+              <circle cx="110" cy="76" r="19" fill="#8a6446"/>
+              <circle cx="110" cy="78" r="10" fill="#f2b8b0"/>
+              <circle cx="210" cy="76" r="19" fill="#8a6446"/>
+              <circle cx="210" cy="78" r="10" fill="#f2b8b0"/>
+              <ellipse cx="160" cy="118" rx="64" ry="54" fill="url(#pet-fur)"/>
+              <path d="M98 112 C 102 92, 132 88, 146 104 C 152 110, 168 110, 174 104 C 188 88, 218 92, 222 112 C 224 128, 204 134, 190 128 C 178 122, 170 120, 160 122 C 150 120, 142 122, 130 128 C 116 134, 96 128, 98 112 Z" fill="#6e4e36"/>
+              <ellipse cx="160" cy="146" rx="30" ry="22" fill="#fbf4e6"/>
+              <g class="pet-eyes">
+                <g class="pet-eye" data-eye>
+                  <ellipse cx="132" cy="110" rx="11" ry="12" fill="#1e120b"/>
+                  <circle class="pet-glint" cx="128" cy="106" r="4" fill="#fff"/>
+                </g>
+                <g class="pet-eye" data-eye>
+                  <ellipse cx="188" cy="110" rx="11" ry="12" fill="#1e120b"/>
+                  <circle class="pet-glint" cx="184" cy="106" r="4" fill="#fff"/>
+                </g>
+              </g>
+              <g class="pet-happy" fill="none" stroke="#fbf4e6" stroke-width="5" stroke-linecap="round">
+                <path d="M120 114 Q 132 100 144 114"/>
+                <path d="M176 114 Q 188 100 200 114"/>
+              </g>
+              <path d="M151 136 Q 160 130 169 136 Q 166 146 160 147 Q 154 146 151 136 Z" fill="#e58a95"/>
+              <path d="M160 147 Q 160 156 150 157 M160 147 Q 160 156 170 157" fill="none" stroke="#4a3122" stroke-width="3.5" stroke-linecap="round"/>
+              <g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8">
+                <path d="M136 146 L 92 140 M136 152 L 94 160"/>
+                <path d="M184 146 L 228 140 M184 152 L 226 160"/>
+              </g>
+            </g>
           </svg>
         </button>
         <div class="hearts" aria-hidden="true"></div>
         <p class="purr" role="status" aria-live="polite"></p>
-        <p class="stage-help" aria-hidden="true">Haz clic en el gato</p>
+        <p class="stage-help" aria-hidden="true">Haz clic en el hurón</p>
       </div>
       <div class="hobby-text">
         <h2 id="animales-title"><span aria-hidden="true">🐾</span> Animales</h2>
-        <p>Me gustan mucho los animales. Los gatos tienen un sitio especial, como ya habrás notado por el de la corbata de arriba.</p>
-        <p class="try">El gato te sigue con la mirada. Acarícialo con un clic.</p>
+        <p>Me gustan mucho los animales, y los hurones tienen un sitio especial: son curiosos, juguetones y no paran quietos.</p>
+        <p class="try">El hurón te sigue con la mirada. Acarícialo con un clic y verás cómo se pone de contento.</p>
         <p class="counter">Caricias: <span class="pet-count">0</span></p>
         <div class="fact">
-          <p class="fact-text" aria-live="polite">Los gatos pasan dormidos entre 12 y 16 horas al día.</p>
+          <p class="fact-text" aria-live="polite">Los hurones duermen entre 14 y 18 horas al día.</p>
           <button type="button" class="btn btn-ghost btn-small" data-action="fact">Otro dato curioso</button>
         </div>
       </div>

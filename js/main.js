@@ -2,7 +2,7 @@
 import './rgb.js';
 import { initTerminal } from './terminal.js';
 import { initNeural } from './neural.js';
-import { initCat } from './cat.js';
+import { initPet } from './pet.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -164,7 +164,7 @@ function initScenes() {
   }
   const loaders = {
     pc: () => import('./scenes/pc.js'),
-    moka: () => import('./scenes/moka.js'),
+    espresso: () => import('./scenes/espresso.js'),
   };
   const io = new IntersectionObserver(
     (entries) => {
@@ -193,4 +193,4 @@ initSpotlights();
 initScenes();
 initTerminal(document.querySelector('[data-terminal]'));
 initNeural(document.querySelector('[data-neural]'));
-initCat(document.querySelector('[data-cat]'));
+initPet(document.querySelector('[data-pet]'));

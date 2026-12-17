@@ -106,6 +106,7 @@ const COMMANDS = {
         ['3f2a9c1d7b04', 'nginx:alpine', 'Up ' + uptime(), 'web-hobbies'],
         ['b81e0f4a2c99', 'moka:3-tazas', 'Up 7 h', 'cafetera'],
         ['c0ffee000042', 'gato:siesta', 'Up 14 h', 'gato-ejecutivo'],
+        ['f3e7d00c1e55', 'huron:juegos', 'Up 3 h', 'huron-curioso'],
       ];
       const widths = rows[0].map((_, c) => Math.max(...rows.map((r) => r[c].length)) + 2);
       return rows
@@ -137,7 +138,7 @@ const COMMANDS = {
       return '<span class="warn">miguel no está en el archivo sudoers. Se informará de este incidente (al gato).</span>';
     },
   },
-  exit: { hidden: true, run: () => 'No puedes irte todavía: aún no has visto el gato 🐾' },
+  exit: { hidden: true, run: () => 'No puedes irte todavía: aún no has visto el hurón 🐾' },
   help: { hidden: true, run: () => 'Esto va en español: escribe <span class="ok">ayuda</span>.' },
 };
 

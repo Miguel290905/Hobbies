@@ -1,26 +1,27 @@
-// Gato de la sección "Animales": sigue el cursor con los ojos, parpadea y ronronea al acariciarlo.
+// Hurón de la sección "Animales": sigue el cursor con los ojos, parpadea y, si lo acaricias,
+// da saltitos de contento (el "baile de guerra" de los hurones) y hace "dook dook".
 
 import { loadCount, saveCount, showCount } from './store.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const FACTS = [
-  'Los gatos pasan dormidos entre 12 y 16 horas al día.',
-  'El ronroneo de un gato vibra más o menos entre 25 y 150 hercios.',
-  'Los pulpos tienen tres corazones y la sangre azul.',
-  'La huella de la nariz de cada perro es única, como nuestras huellas dactilares.',
-  'Los cuervos reconocen caras humanas y las recuerdan durante años.',
-  'Los gatos no notan el sabor dulce: no tienen el receptor que lo detecta.',
-  'Las nutrias marinas a veces se dan la mano al dormir para que la corriente no las separe.',
-  'Los elefantes son de los pocos animales que se reconocen a sí mismos en un espejo.',
+  'Los hurones duermen entre 14 y 18 horas al día.',
+  'Cuando están contentos dan saltitos de lado y hacen un ruidito que en inglés se llama «dooking».',
+  'Su nombre científico viene del latín «fur», que significa ladrón: les encanta esconder cosas.',
+  'Son mustélidos, de la misma familia que las nutrias, los tejones y las comadrejas.',
+  'Al nacer, un hurón pesa unos 10 gramos.',
+  'Se domesticaron hace más de 2000 años.',
+  'Su columna es tan flexible que pueden darse la vuelta dentro de un tubo estrecho.',
+  'En inglés, a un grupo de hurones se le llama «business».',
 ];
 
-const PURRS = ['Rrrrrr…', 'Purrrr 💕', 'Miau 😺', 'Rrrr… más, más', '¡Prrrrr!'];
+const PURRS = ['*dook dook dook*', '¡Saltitos de felicidad! 🐾', 'Dook… dook 💕', '*se hace una rosquilla*', '¡Más, más!'];
 const HEARTS = ['💖', '💕', '🧡', '💗', '✨'];
 
-export function initCat(stage) {
+export function initPet(stage) {
   if (!stage) return;
-  const button = stage.querySelector('.cat-button');
+  const button = stage.querySelector('.pet-button');
   const eyes = [...stage.querySelectorAll('[data-eye]')];
   const hearts = stage.querySelector('.hearts');
   const purr = stage.querySelector('.purr');
@@ -38,18 +39,18 @@ export function initCat(stage) {
     rafPending = false;
     if (!target) return;
     eyes.forEach((eye) => {
-      const white = eye.querySelector('ellipse');
-      const r = white.getBoundingClientRect();
+      const ball = eye.querySelector('ellipse');
+      const r = ball.getBoundingClientRect();
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height / 2;
       const dx = target.x - cx;
       const dy = target.y - cy;
       const dist = Math.hypot(dx, dy) || 1;
-      // Hasta 8 unidades del SVG de desplazamiento; más cerca del ratón, menos se mueve.
-      const amount = Math.min(8, dist / 25);
+      // El brillo del ojo se desplaza hacia el cursor (hasta 5 unidades del SVG): parece que mira.
+      const amount = Math.min(5, dist / 30);
       const tx = (dx / dist) * amount;
       const ty = (dy / dist) * amount * 0.7;
-      eye.querySelectorAll('.cat-pupil, .cat-glint').forEach((p) => {
+      eye.querySelectorAll('.pet-glint').forEach((p) => {
         p.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
       });
     });
@@ -110,7 +111,7 @@ export function initCat(stage) {
 
   button.addEventListener('click', (e) => {
     const r = stage.getBoundingClientRect();
-    // Con teclado no hay coordenadas: los corazones salen de la cabeza del gato.
+    // Con teclado no hay coordenadas: los corazones salen de la cabeza del hurón.
     const fromKeyboard = e.detail === 0;
     const x = fromKeyboard ? r.width / 2 : e.clientX - r.left;
     const y = fromKeyboard ? r.height * 0.35 : e.clientY - r.top;
@@ -122,7 +123,7 @@ export function initCat(stage) {
     pettedTimer = setTimeout(() => {
       stage.classList.remove('is-petted');
       purr.textContent = '';
-    }, 1600);
+    }, 1700);
 
     count += 1;
     saveCount(KEY, count);

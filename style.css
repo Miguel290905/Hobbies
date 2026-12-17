@@ -598,17 +598,17 @@ html:not(.js) .stage-help { display: none; }
   text-underline-offset: 3px;
 }
 
-/* ---------- Gato ---------- */
+/* ---------- Hurón ---------- */
 
-.stage-cat {
+.stage-pet {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(246, 180, 101, 0.1), transparent 60%),
+    radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(220, 195, 154, 0.12), transparent 60%),
     radial-gradient(120% 90% at 50% 0%, #22305f 0%, var(--stage-bg) 70%);
 }
-.cat-button {
-  width: min(78%, 360px);
+.pet-button {
+  width: min(72%, 340px);
   padding: 0;
   border: 0;
   background: none;
@@ -616,22 +616,27 @@ html:not(.js) .stage-help { display: none; }
   border-radius: 50%;
   -webkit-tap-highlight-color: transparent;
 }
-.cat { display: block; width: 100%; height: auto; overflow: visible; }
-.cat-head { transform-origin: 160px 190px; transition: transform 0.4s var(--ease-out); }
-.cat-tail { transform-origin: 232px 236px; animation: tail 3.2s ease-in-out infinite; }
-.stage-cat.is-offscreen .cat-tail,
+.pet { display: block; width: 100%; height: auto; overflow: visible; }
+.pet-head { transform-origin: 160px 170px; transition: transform 0.4s var(--ease-out); }
+.pet-tail { transform-origin: 206px 274px; animation: tail 2.6s ease-in-out infinite; }
+.stage-pet.is-offscreen .pet-tail,
 .hero.is-offscreen .caret { animation-play-state: paused; }
-@keyframes tail { 50% { transform: rotate(-9deg); } }
-.cat-pupil, .cat-glint { transition: transform 0.08s linear; }
-.cat-eye { transform-box: fill-box; transform-origin: center; }
-.cat-eye.is-blinking { animation: catblink 0.18s ease-in-out; }
-@keyframes catblink { 50% { transform: scaleY(0.08); } }
-.cat-happy { opacity: 0; }
-.stage-cat.is-petted .cat-eyes { opacity: 0; }
-.stage-cat.is-petted .cat-happy { opacity: 1; }
-.stage-cat.is-petted .cat-head { transform: rotate(-4deg) translateY(4px); }
-.stage-cat.is-petted .cat-body { animation: purr 0.12s linear infinite; }
-@keyframes purr { 50% { transform: translateY(1px); } }
+@keyframes tail { 50% { transform: rotate(-12deg); } }
+.pet-glint { transition: transform 0.08s linear; }
+.pet-eye { transform-box: fill-box; transform-origin: center; }
+.pet-eye.is-blinking { animation: petblink 0.18s ease-in-out; }
+@keyframes petblink { 50% { transform: scaleY(0.08); } }
+.pet-happy { opacity: 0; }
+.stage-pet.is-petted .pet-eyes { opacity: 0; }
+.stage-pet.is-petted .pet-happy { opacity: 1; }
+.stage-pet.is-petted .pet-head { transform: rotate(-6deg); }
+/* Cuando está contento, el hurón da saltitos (el famoso "baile de guerra") */
+.stage-pet.is-petted .pet { animation: hop 0.42s ease-in-out infinite; }
+@keyframes hop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-14px) rotate(-3deg); }
+  60% { transform: translateY(0) rotate(2deg); }
+}
 
 .hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .heart {
