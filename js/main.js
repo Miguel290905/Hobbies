@@ -187,15 +187,15 @@ function initScenes() {
   stages.forEach((s) => io.observe(s));
 }
 
-/* ---------- Fondo: la Tierra desde el espacio ---------- */
+/* ---------- Fondo: cielo estrellado ---------- */
 
 function initSpace() {
   const layer = document.querySelector('.space');
   if (!layer || !webgl) return; // se queda el cielo de CSS
   // Se carga cuando la página ya está lista, para no retrasar lo primero que se ve.
   const start = () =>
-    import('./earth.js')
-      .then((mod) => mod.initEarth(layer))
+    import('./space.js')
+      .then((mod) => mod.initSpace(layer))
       .catch((err) => console.error(err));
   const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
   if (document.readyState === 'complete') idle(start);
