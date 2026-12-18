@@ -9,14 +9,13 @@ const SECTIONS = {
   'café': '#cafe',
   linux: '#linux',
   ia: '#ia',
-  animales: '#animales',
   contacto: '#contacto',
 };
 
 const FILES = {
   'sobre-mi.txt':
-    'Miguel Ángel González Ortega.\nEstudiante de 2.º de DAM.\nMe gustan el hardware, el café, Linux, la IA y los animales.\nBusco prácticas para seguir aprendiendo en proyectos reales.',
-  'hobbies.txt': 'hardware\ncafé\nlinux y servidores\ninteligencia artificial\nanimales',
+    'Miguel Ángel González Ortega.\nEstudiante de 2.º de DAM.\nMe gustan el hardware, el café, Linux y la IA.\nBusco prácticas para seguir aprendiendo en proyectos reales.',
+  'hobbies.txt': 'hardware\ncafé\nlinux y servidores\ninteligencia artificial',
 };
 
 function uptime() {
@@ -60,7 +59,7 @@ const COMMANDS = {
         '<span class="ok">SO:</span> Linux (Ubuntu)',
         '<span class="ok">Shell:</span> bash',
         `<span class="ok">Uptime:</span> ${uptime()}`,
-        '<span class="ok">Hobbies:</span> 5',
+        '<span class="ok">Hobbies:</span> 4',
         '<span class="ok">Combustible:</span> café de moka',
       ];
       // El dibujo del pingüino se oculta a los lectores de pantalla (lo leerían símbolo a símbolo).
@@ -106,7 +105,6 @@ const COMMANDS = {
         ['3f2a9c1d7b04', 'nginx:alpine', 'Up ' + uptime(), 'web-hobbies'],
         ['b81e0f4a2c99', 'moka:3-tazas', 'Up 7 h', 'cafetera'],
         ['c0ffee000042', 'gato:siesta', 'Up 14 h', 'gato-ejecutivo'],
-        ['f3e7d00c1e55', 'huron:juegos', 'Up 3 h', 'huron-curioso'],
       ];
       const widths = rows[0].map((_, c) => Math.max(...rows.map((r) => r[c].length)) + 2);
       return rows
@@ -138,7 +136,7 @@ const COMMANDS = {
       return '<span class="warn">miguel no está en el archivo sudoers. Se informará de este incidente (al gato).</span>';
     },
   },
-  exit: { hidden: true, run: () => 'No puedes irte todavía: aún no has visto el hurón 🐾' },
+  exit: { hidden: true, run: () => 'No puedes irte todavía: aún no has preparado un café ☕' },
   help: { hidden: true, run: () => 'Esto va en español: escribe <span class="ok">ayuda</span>.' },
 };
 
@@ -178,7 +176,7 @@ export function initTerminal(root) {
      se cambia por otro que aún no hayas probado, para ir descubriendo la terminal. */
   const SUGGESTIONS = [
     'neofetch', 'docker ps', 'ls', 'cd cafe', 'ayuda', 'whoami', 'cat sobre-mi.txt', 'uptime',
-    'fecha', 'cat hobbies.txt', 'historial', 'sudo cafe', 'echo hola mundo', 'cd animales',
+    'fecha', 'cat hobbies.txt', 'historial', 'sudo cafe', 'echo hola mundo', 'cd contacto',
   ];
   const chips = [...root.parentElement.querySelectorAll('.chip')];
   const used = new Set();

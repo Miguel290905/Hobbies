@@ -12,7 +12,6 @@ const OUTPUTS = [
   { emoji: '☕', name: 'Café', href: '#cafe' },
   { emoji: '🐧', name: 'Linux', href: '#linux' },
   { emoji: '🧠', name: 'IA', href: '#ia' },
-  { emoji: '🐾', name: 'Animales', href: '#animales' },
 ];
 const SIZES = [INPUTS.length, 6, 6, OUTPUTS.length];
 

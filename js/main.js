@@ -2,7 +2,7 @@
 import './rgb.js';
 import { initTerminal } from './terminal.js';
 import { initNeural } from './neural.js';
-import { initPet } from './pet.js';
+import { initContact } from './contact.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -211,4 +211,4 @@ initScenes();
 initSpace();
 initTerminal(document.querySelector('[data-terminal]'));
 initNeural(document.querySelector('[data-neural]'));
-initPet(document.querySelector('[data-pet]'));
+initContact(document.querySelector('[data-contact]'));
